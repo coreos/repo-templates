@@ -4,7 +4,7 @@ vars:
   current_fedora: 45
   # Key ID from https://fedoraproject.org/security/
   current_fedora_signing_key: "f577861e"
-  go_versions: [1.25.x, 1.26.x]
+  go_versions: [1.26.x, 1.27.x]
 
 repos:
   11bot:

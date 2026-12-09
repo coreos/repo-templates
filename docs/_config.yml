@@ -3,8 +3,8 @@
 # To test documentation changes locally or using GitHub Pages, see:
 # https://github.com/coreos/fedora-coreos-tracker/blob/main/docs/testing-project-documentation-changes.md
 
-title: {{ pretty_name }}
-description: {{ pretty_name }} documentation
+title: {{ docs_title | default(value=pretty_name) }}
+description: {{ docs_description | default(value=pretty_name ~ " documentation") }}
 baseurl: "/{{ git_repo }}"
 url: "https://coreos.github.io"
 permalink: /:title/
@@ -17,8 +17,32 @@ kramdown:
 remote_theme: just-the-docs/just-the-docs@v0.12.0
 plugins:
   - jekyll-remote-theme
+{%- if docs_plugins %}
+{%- for plugin in docs_plugins %}
+  - {{ plugin }}
+{%- endfor %}
+{%- endif %}
+{%- if docs_defaults %}
+
+# Front matter defaults for sections of the site
+defaults:
+{%- for default in docs_defaults %}
+  - scope:
+      path: "{{ default.path }}"
+    values:
+{%- for key, value in default.values %}
+      {{ key }}: {{ value }}
+{%- endfor %}
+{%- endfor %}
+{%- endif %}
 
 color_scheme: coreos
+{%- if docs_mermaid_version %}
+
+# Render ```mermaid fences client-side
+mermaid:
+  version: "{{ docs_mermaid_version }}"
+{%- endif %}
 
 # Aux links for the upper right navigation
 aux_links:

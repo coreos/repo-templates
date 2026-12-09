@@ -10,6 +10,16 @@ files:
 
   - repo: ignition
     path: docs/_config.yml
+    vars:
+      # Ignition publishes the Butane docs from the same site
+      docs_title: Ignition and Butane
+      docs_description: Documentation for Ignition and Butane
+      docs_plugins: [jekyll-redirect-from]
+      docs_defaults:
+        - path: butane
+          values:
+            permalink: /butane/:basename/
+      docs_mermaid_version: "10.9.1"
 
   - repo: rpm-ostree
     path: docs/_config.yml
